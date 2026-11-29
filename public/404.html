@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kevin Reichert - Full Stack Developer</title>
+  </head>
+  <body>
+    <script>
+      (function () {
+        var path = window.location.pathname;
+        var base = '/porfolio/';
+        var redirect = path.indexOf(base) === 0 ? '/' + path.slice(base.length) : path;
+        if (window.location.search) redirect += window.location.search;
+        if (window.location.hash) redirect += window.location.hash;
+        sessionStorage.setItem('spaRedirect', '/porfolio/' + redirect.replace(/^\/+/, ''));
+        window.location.replace('/porfolio/');
+      })();
+    </script>
+  </body>
+</html>

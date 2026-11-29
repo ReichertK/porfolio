@@ -6,6 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Kevin Reichert - Full Stack Developer</title>
     <meta name="description" content="Portfolio de Kevin Reichert: desarrollo full stack con .NET, MySQL, React y TypeScript." />
+    <script>
+      (function () {
+        var redirect = sessionStorage.getItem('spaRedirect');
+        if (redirect) {
+          sessionStorage.removeItem('spaRedirect');
+          history.replaceState(null, '', redirect);
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
