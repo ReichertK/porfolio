@@ -31,7 +31,7 @@ const router = createBrowserRouter([
     ]
   }
 ], {
-  basename: '/' // Adjust for deployment base path if needed
+  basename: import.meta.env.PROD ? '/porfolio/' : '/'
 });
 
 export function Router() {
