@@ -46,13 +46,16 @@ export function ContactForm() {
 
     try {
       setStatus({ status: 'sending' });
-      
-      // Simulate async send (replace with actual backend call)
-      await new Promise(resolve => setTimeout(resolve, 2000));
-      
+
+      const subject = encodeURIComponent(`Mensaje de ${formData.name}`);
+      const body = encodeURIComponent(
+        `Nombre: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
+      );
+      window.location.href = `mailto:rei.chert@hotmail.com?subject=${subject}&body=${body}`;
+
       setStatus({
         status: 'sent',
-        message: '¡Mensaje enviado exitosamente! Te responderé pronto.'
+        message: 'Se abrió tu aplicación de correo con el mensaje listo.'
       });
       
       // Reset form

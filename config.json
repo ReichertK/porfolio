@@ -1,24 +1,24 @@
 {
-  "name": "Tu Nombre Aquí",
-  "role": "Desarrollador Full Stack",
-  "bio": "Desarrollador apasionado por crear soluciones tecnológicas innovadoras y eficientes. Me especializo en desarrollo web moderno con experiencia en múltiples tecnologías y frameworks.",
-  "location": "Tu Ciudad, País",
-  "avatar": "/assets/avatar.jpg",
-  "email": "tu.email@ejemplo.com",
+  "name": "Kevin Reichert",
+  "role": "Full Stack Developer",
+  "bio": "Desarrollo aplicaciones completas que conectan personas, procesos y datos: desde APIs .NET y bases MySQL hasta interfaces React claras, accesibles y rápidas.",
+  "location": "Argentina",
+  "avatar": "https://avatars.githubusercontent.com/u/108555107?v=4",
+  "email": "rei.chert@hotmail.com",
   "social": {
-    "github": "https://github.com/tu-usuario",
-    "linkedin": "https://linkedin.com/in/tu-perfil",
-    "twitter": "https://twitter.com/tu-usuario",
-    "website": "https://tu-sitio-web.com"
+    "github": "https://github.com/ReichertK",
+    "linkedin": "https://linkedin.com/in/kevin-reicherth",
+    "twitter": "",
+    "website": ""
   },
-  "ctaText": "Ver mis proyectos",
+  "ctaText": "Explorar proyectos",
   "sectionOrder": ["home", "skills", "projects", "contact"],
   "primaryColor": "blue",
   "accentColor": "emerald",
   "seo": {
-    "title": "Tu Nombre - Desarrollador Full Stack",
-    "description": "Portafolio dinámico de desarrollador con proyectos y habilidades detectadas automáticamente desde GitHub",
-    "keywords": "desarrollador, full stack, react, typescript, javascript, portfolio",
-    "ogImage": "/assets/og-image.jpg"
+    "title": "Kevin Reichert - Full Stack Developer",
+    "description": "Portfolio de Kevin Reichert: desarrollo full stack con .NET, MySQL, React y TypeScript.",
+    "keywords": "Kevin Reichert, desarrollador full stack, .NET, C#, MySQL, React, TypeScript, Argentina",
+    "ogImage": "https://avatars.githubusercontent.com/u/108555107?v=4"
   }
 }

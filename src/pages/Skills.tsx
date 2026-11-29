@@ -55,6 +55,15 @@ export function Skills() {
     other: skills.filter(skill => skill.category === 'other')
   };
 
+  const verifiedCapabilities = [
+    ['Backend', '.NET 6, ASP.NET Core, C#, Dapper, JWT, SignalR, FluentValidation'],
+    ['Datos', 'MySQL, SQL, stored procedures, migraciones, auditoría y modelado'],
+    ['Frontend', 'React, React 19, TypeScript, JavaScript, HTML, CSS y Tailwind'],
+    ['Arquitectura', 'RBAC, máquinas de estados, API REST, Docker e integración continua'],
+    ['Calidad', 'xUnit, Moq, FluentAssertions, Vitest, Testing Library y smoke tests'],
+    ['Producto', 'Responsive design, SEO, accesibilidad, formularios, despliegue e IIS'],
+  ];
+
   const categoryTitles = {
     language: 'Lenguajes de Programación',
     framework: 'Frameworks y Librerías',
@@ -112,6 +121,22 @@ export function Skills() {
             })}
           </div>
         )}
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-16"
+        >
+          <h3 className="mb-6 text-2xl font-semibold text-white">Capacidades verificadas en proyectos</h3>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {verifiedCapabilities.map(([title, text]) => (
+              <article key={title} className="card p-6">
+                <h4 className="font-semibold text-emerald-400">{title}</h4>
+                <p className="mt-3 text-sm leading-7 text-slate-400">{text}</p>
+              </article>
+            ))}
+          </div>
+        </motion.div>
 
         {/* Skills methodology explanation */}
         <motion.div

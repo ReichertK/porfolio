@@ -24,10 +24,7 @@ export function useGithubData(): UseGithubDataResult {
         setLoading(true);
         setError(null);
 
-        const username = import.meta.env.VITE_GITHUB_USERNAME;
-        if (!username) {
-          throw new Error('VITE_GITHUB_USERNAME no está configurado en las variables de entorno');
-        }
+        const username = import.meta.env.VITE_GITHUB_USERNAME || 'ReichertK';
 
         // Fetch repositories with languages
         const repositoriesWithLanguages = await githubAPI.getRepositoriesWithLanguages(username, 40);

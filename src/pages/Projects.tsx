@@ -48,6 +48,45 @@ export function Projects() {
     debouncedSetSearchTerm('');
   };
 
+  const featuredProjects = [
+    {
+      name: 'DemoTickets',
+      category: 'Full stack',
+      description: 'Sistema de tickets con RBAC, máquina de estados configurable, SignalR y auditoría completa.',
+      stack: ['.NET 6', 'React 19', 'MySQL', 'Docker'],
+      repo: 'https://github.com/ReichertK/demotickets-portfolio',
+      demo: 'https://demotickets-portfolio.onrender.com',
+      accent: 'emerald',
+    },
+    {
+      name: 'CEDIAC',
+      category: 'Sitio institucional',
+      description: 'Sitio institucional moderno con servicios, equipos, sucursales, información médica y navegación responsiva.',
+      stack: ['React 19', 'TypeScript', 'Vite', 'Tailwind'],
+      repo: 'https://github.com/ReichertK/cediac-modern',
+      demo: 'https://reichertk.github.io/cediac-modern/',
+      accent: 'blue',
+    },
+    {
+      name: 'Imprenta C-137',
+      category: 'Producto creativo',
+      description: 'Editor visual para personalizar tarjetas de Rick & Morty y exportarlas como imágenes PNG.',
+      stack: ['React', 'TypeScript', 'Tailwind', 'Framer Motion'],
+      repo: 'https://github.com/ReichertK/ryck-y-morty-3',
+      demo: 'https://reichertk.github.io/ryck-y-morty-3/',
+      accent: 'lime',
+    },
+    {
+      name: 'PHIR-IT',
+      category: 'Web corporativa',
+      description: 'Sitio empresarial con catálogo de productos, casos de éxito, SEO, modo oscuro y formulario conectado.',
+      stack: ['React 19', 'Vite', 'Tailwind', 'C# / PHP'],
+      repo: 'https://github.com/ReichertK/tercer-concepto-web-vic',
+      demo: '',
+      accent: 'cyan',
+    },
+  ];
+
   if (loading) {
     return (
       <>
@@ -97,9 +136,50 @@ export function Projects() {
       <Container className="py-20">
         <SectionTitle 
           title="Proyectos" 
-          subtitle="Explora mis repositorios públicos de GitHub con búsqueda y filtros"
+          subtitle="Selección de proyectos representativos y exploración completa de repositorios públicos"
           centered 
         />
+
+        <div className="mb-16 grid md:grid-cols-2 gap-5">
+          {featuredProjects.map((project) => (
+            <motion.article
+              key={project.name}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="card overflow-hidden"
+            >
+              <div className="border-b border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 px-6 py-5">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
+                    {project.category}
+                  </span>
+                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                </div>
+                <h3 className="mt-5 text-2xl font-bold text-white">{project.name}</h3>
+                <p className="mt-3 min-h-20 leading-7 text-slate-400">{project.description}</p>
+              </div>
+              <div className="p-6">
+                <div className="flex flex-wrap gap-2">
+                  {project.stack.map((tech) => (
+                    <span key={tech} className="rounded-md border border-slate-700 bg-slate-950/50 px-2 py-1 text-xs text-slate-300">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-6 flex gap-3">
+                  {project.demo && (
+                    <a href={project.demo} target="_blank" rel="noreferrer" className="btn-primary px-4 py-2 text-sm">
+                      Ver demo
+                    </a>
+                  )}
+                  <a href={project.repo} target="_blank" rel="noreferrer" className="btn-secondary px-4 py-2 text-sm">
+                    Código
+                  </a>
+                </div>
+              </div>
+            </motion.article>
+          ))}
+        </div>
 
         <Filters
           searchTerm={searchTerm}
@@ -167,7 +247,7 @@ export function Projects() {
             ¿Quieres ver más? Visita mi perfil completo de GitHub
           </p>
           <a
-            href="https://github.com"
+            href="https://github.com/ReichertK"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary"
