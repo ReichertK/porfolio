@@ -70,13 +70,13 @@ export function ProjectCard({ repo, index }: ProjectCardProps) {
           {repo.topics.slice(0, 6).map((topic) => (
             <span
               key={topic}
-              className="px-2 py-1 text-xs bg-gray-700 text-gray-300 rounded-md"
+              className="tech-badge"
             >
               {topic}
             </span>
           ))}
           {repo.topics.length > 6 && (
-            <span className="px-2 py-1 text-xs bg-gray-700 text-gray-300 rounded-md">
+            <span className="tech-badge">
               +{repo.topics.length - 6} más
             </span>
           )}

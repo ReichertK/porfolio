@@ -177,7 +177,7 @@ export function Projects() {
               <div className="p-6">
                 <div className="flex flex-wrap gap-2">
                   {project.stack.map((tech) => (
-                    <span key={tech} className="rounded-md border border-slate-700 bg-slate-950/50 px-2 py-1 text-xs text-slate-300">
+                    <span key={tech} className="tech-badge">
                       {tech}
                     </span>
                   ))}
