@@ -51,53 +51,6 @@ const capabilities = [
   },
 ];
 
-function CastleIllustration() {
-  return (
-    <svg
-      className="castle-illustration"
-      viewBox="0 0 640 430"
-      role="img"
-      aria-label="Ilustración de un castillo entre colinas al atardecer"
-    >
-      <defs>
-        <linearGradient id="sky" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#e9c98d" />
-          <stop offset="1" stopColor="#f4e7c9" />
-        </linearGradient>
-        <linearGradient id="hill" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#536451" />
-          <stop offset="1" stopColor="#293c35" />
-        </linearGradient>
-      </defs>
-      <rect width="640" height="430" fill="url(#sky)" />
-      <circle cx="488" cy="98" r="44" fill="#f8efd9" opacity=".8" />
-      <circle cx="488" cy="98" r="58" fill="none" stroke="#fff9e9" strokeOpacity=".35" />
-      <path d="M0 235 Q145 145 298 238 T640 205 V430 H0Z" fill="#bfaa78" opacity=".5" />
-      <path d="M0 280 Q160 185 317 278 T640 250 V430 H0Z" fill="url(#hill)" />
-      <path d="M0 343 Q148 258 300 335 T640 317 V430 H0Z" fill="#263a34" />
-      <g fill="#d9c59e" stroke="#4a5143" strokeWidth="5" strokeLinejoin="round">
-        <path d="M236 266V172h42v-38l32 24 31-24v38h39v112Z" />
-        <path d="M214 177h25v-49l20 15 19-15v49" />
-        <path d="M354 177h25v-49l20 15 20-15v49" />
-        <path d="M276 152V95l32-30 32 30v157h-64Z" />
-        <path d="M268 96h18V65l22 16 22-16v31h18" />
-      </g>
-      <g fill="#614b35">
-        <path d="M297 126h11v18h-11zM330 126h11v18h-11zM291 177h13v23h-13zM321 177h13v23h-13zM352 208h14v22h-14zM231 203h13v22h-13zM377 203h13v22h-13z" />
-        <path d="M302 252v-37a10 10 0 0 1 20 0v37z" />
-      </g>
-      <g fill="#e1c98f" opacity=".9">
-        <path d="M92 310l10-39 11 39zM116 321l14-57 14 57zM143 305l9-35 10 35zM518 296l12-48 12 48zM548 314l15-61 16 61zM580 299l10-40 12 40z" />
-      </g>
-      <path d="M55 384Q182 328 295 375T585 360" fill="none" stroke="#c7a86f" strokeWidth="3" strokeDasharray="4 10" opacity=".75" />
-      <g fill="#f6ecd5">
-        <circle cx="135" cy="105" r="3" /><circle cx="183" cy="73" r="2" /><circle cx="415" cy="158" r="2" />
-        <path d="M119 157l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
-      </g>
-    </svg>
-  );
-}
-
 function Flourish({ className = '' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 120 24" aria-hidden="true">
@@ -113,7 +66,6 @@ export function Home() {
       <SEO />
       <main className="chronicle">
         <section className="chronicle-hero">
-          <div className="hero-grain" aria-hidden="true" />
           <Container className="relative">
             <div className="hero-layout">
               <motion.div
@@ -122,15 +74,15 @@ export function Home() {
                 transition={{ duration: 0.65 }}
                 className="hero-copy"
               >
-                <p className="eyebrow"><span className="eyebrow-mark">✦</span> Un desarrollador, muchas historias por contar</p>
+                <p className="eyebrow">Desarrollo de producto digital</p>
                 <h1 className="hero-title">
                   Kevin
                   <span>Reichert</span>
                 </h1>
                 <Flourish className="title-flourish" />
-                <p className="hero-role">Full Stack Developer <span>·</span> Constructor de ideas</p>
+                <p className="hero-role">Full Stack Developer</p>
                 <p className="hero-intro">
-                  Creo herramientas digitales que ayudan a las personas a hacer mejor su trabajo. Ahora también me intriga crear experiencias donde la lógica se convierte en juego.
+                  Desarrollo aplicaciones que conectan personas, procesos y datos: desde APIs y bases de datos hasta interfaces claras y rápidas.
                 </p>
                 <div className="hero-actions">
                   <Link to="/projects" className="btn-primary">
@@ -151,19 +103,10 @@ export function Home() {
                 transition={{ duration: 0.8, delay: 0.12 }}
                 className="hero-art"
               >
-                <div className="art-caption"><span>CUADERNO DE VIAJE</span><span>◆</span><span>PORTAFOLIO</span></div>
-                <div className="castle-frame">
-                  <CastleIllustration />
-                  <div className="portrait-medallion">
-                    <img src={config.avatar} alt="Retrato de Kevin Reichert" />
-                  </div>
+                <div className="portrait-frame">
+                  <img className="hero-portrait" src={config.avatar} alt="Retrato de Kevin Reichert" />
+                  <span className="portrait-caption">Desarrollo con propósito</span>
                 </div>
-                <div className="art-footer">
-                  <span>“Las buenas ideas también merecen un mundo propio.”</span>
-                  <span className="art-signature">K.R.</span>
-                </div>
-                <div className="art-corner art-corner-top" aria-hidden="true">❧</div>
-                <div className="art-corner art-corner-bottom" aria-hidden="true">❧</div>
               </motion.div>
             </div>
             <a href="#capitulo-uno" className="scroll-cue">

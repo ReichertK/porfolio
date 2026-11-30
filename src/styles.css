@@ -4,16 +4,16 @@
 
 :root {
   color-scheme: light;
-  --paper: #f3ead7;
-  --paper-light: #faf5e9;
-  --paper-deep: #e8dcc3;
-  --ink: #293a31;
-  --ink-soft: #526055;
-  --forest: #354c40;
-  --forest-deep: #26392f;
-  --wine: #8c4c43;
-  --brass: #a8864f;
-  --line: #d7c9ae;
+  --paper: #f5f4ef;
+  --paper-light: #fcfbf7;
+  --paper-deep: #ebe9e1;
+  --ink: #26352f;
+  --ink-soft: #5b6861;
+  --forest: #30483d;
+  --forest-deep: #22372e;
+  --wine: #805a49;
+  --brass: #a3865a;
+  --line: #d9d6cb;
   font-family: 'Lora', Georgia, serif;
   background: var(--paper);
   color: var(--ink);
@@ -34,8 +34,12 @@
     font-family: 'Lora', Georgia, serif;
   }
 
-  h1, h2, h3, h4, nav, button {
-    font-family: 'Cinzel', Georgia, serif;
+  h1, h2, h3, h4 {
+    font-family: 'Lora', Georgia, serif;
+  }
+
+  nav, button {
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   }
 
   ::selection {
@@ -135,7 +139,7 @@
   top: 0;
   z-index: 50;
   color: var(--ink);
-  background: rgba(243, 234, 215, 0.96);
+  background: rgba(245, 244, 239, 0.96);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(12px);
 }
@@ -150,7 +154,7 @@
 }
 
 .site-nav .nav-active {
-  background: rgba(140, 76, 67, 0.08);
+  background: rgba(128, 90, 73, 0.08);
 }
 
 .site-footer {
@@ -163,8 +167,7 @@
   overflow: hidden;
   color: var(--ink);
   background:
-    radial-gradient(ellipse at 12% 9%, rgba(181, 154, 104, 0.11), transparent 28rem),
-    repeating-linear-gradient(0deg, rgba(91, 73, 45, 0.018) 0, rgba(91, 73, 45, 0.018) 1px, transparent 1px, transparent 5px),
+    radial-gradient(ellipse at 15% 15%, rgba(163, 134, 90, 0.07), transparent 34rem),
     var(--paper);
 }
 
@@ -175,16 +178,8 @@
   align-items: center;
   padding: 5.5rem 0 6rem;
   background:
-    radial-gradient(ellipse at 77% 46%, rgba(166, 137, 83, 0.12), transparent 28rem),
-    linear-gradient(110deg, rgba(250, 245, 233, 0.55), transparent 64%);
-}
-
-.hero-grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.18;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    radial-gradient(ellipse at 78% 48%, rgba(163, 134, 90, 0.09), transparent 27rem),
+    linear-gradient(110deg, rgba(252, 251, 247, 0.7), transparent 68%);
 }
 
 .hero-layout {
@@ -205,7 +200,7 @@
   gap: 0.65rem;
   margin: 0;
   color: var(--wine);
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -227,17 +222,17 @@
 .hero-title {
   margin: 1.5rem 0 0;
   color: var(--ink);
-  font-size: clamp(4rem, 8vw, 7.2rem);
-  font-weight: 600;
-  letter-spacing: -0.07em;
-  line-height: 0.92;
+  font-size: clamp(3.8rem, 7.2vw, 6.4rem);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
 }
 
 .hero-title span {
   display: block;
   color: var(--forest);
-  font-size: 0.76em;
-  font-style: italic;
+  font-size: 0.8em;
+  font-style: normal;
   letter-spacing: -0.055em;
 }
 
@@ -254,10 +249,10 @@
 .hero-role {
   margin: 1.35rem 0 0;
   color: var(--wine);
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 0.85rem;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.95rem;
   font-weight: 600;
-  letter-spacing: 0.055em;
+  letter-spacing: 0;
 }
 
 .hero-role span {
@@ -286,6 +281,7 @@
   gap: 1.25rem;
   margin-top: 2.4rem;
   color: var(--ink-soft);
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.88rem;
 }
 
@@ -302,104 +298,53 @@
 
 .hero-art {
   position: relative;
-  max-width: 485px;
-  padding: 1.15rem;
-  color: var(--ink);
-  background: var(--paper-light);
-  border: 1px solid #c9b894;
-  box-shadow: 0 18px 48px rgba(57, 48, 34, 0.13), inset 0 0 0 5px rgba(168, 134, 79, 0.08);
-  transform: rotate(1deg);
+  max-width: 420px;
+  justify-self: center;
 }
 
-.hero-art::before {
+.portrait-frame {
+  position: relative;
+  width: min(100%, 390px);
+  height: clamp(360px, 42vw, 480px);
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--forest-deep);
+  border: 1px solid var(--brass);
+  border-radius: 48% 48% 3px 3px;
+  box-shadow: 0 24px 60px rgba(38, 53, 47, 0.16);
+}
+
+.portrait-frame::after {
   position: absolute;
-  inset: 7px;
-  border: 1px solid rgba(168, 134, 79, 0.48);
+  inset: 10px;
+  border: 1px solid rgba(252, 251, 247, 0.48);
+  border-radius: inherit;
   content: '';
   pointer-events: none;
 }
 
-.art-caption,
-.art-footer {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0.3rem 0.45rem 0.75rem;
-  color: var(--ink-soft);
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-}
-
-.art-caption span:nth-child(2) {
-  color: var(--brass);
-}
-
-.castle-frame {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid #b8a47d;
-}
-
-.castle-illustration {
+.hero-portrait {
   display: block;
-  width: 100%;
-}
-
-.portrait-medallion {
-  position: absolute;
-  right: 1rem;
-  bottom: 0.8rem;
-  width: 92px;
-  height: 112px;
-  overflow: hidden;
-  padding: 5px;
-  background: var(--paper-light);
-  border: 1px solid var(--brass);
-  border-radius: 50% 50% 46% 46%;
-  box-shadow: 0 3px 12px rgba(35, 40, 31, 0.24);
-}
-
-.portrait-medallion img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 50% 50% 46% 46%;
+  object-position: center;
+  opacity: 0.94;
 }
 
-.art-footer {
-  padding: 0.8rem 0.45rem 0.15rem;
-  font-family: 'Lora', Georgia, serif;
-  font-size: 0.72rem;
-  font-style: italic;
-  letter-spacing: 0;
-}
-
-.art-signature {
-  color: var(--wine);
-  font-family: 'Cinzel', Georgia, serif;
-  font-size: 0.85rem;
-  font-style: normal;
-}
-
-.art-corner {
+.portrait-caption {
   position: absolute;
-  z-index: 3;
-  color: var(--brass);
-  font-size: 1.2rem;
-}
-
-.art-corner-top {
-  top: 0.12rem;
-  left: 0.25rem;
-}
-
-.art-corner-bottom {
-  right: 0.25rem;
-  bottom: 0.1rem;
-  transform: rotate(180deg);
+  right: 1.4rem;
+  bottom: 1.4rem;
+  left: 1.4rem;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  color: var(--paper-light);
+  background: rgba(34, 55, 46, 0.88);
+  border-left: 2px solid #c3a475;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
 }
 
 .scroll-cue {
@@ -410,7 +355,7 @@
   align-items: center;
   gap: 0.65rem;
   color: var(--ink-soft);
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.65rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -439,7 +384,7 @@
   display: flex;
   align-items: center;
   gap: 0.7rem;
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.75rem;
   letter-spacing: 0.07em;
 }
@@ -523,7 +468,7 @@
   top: 1.8rem;
   right: 1.8rem;
   color: #b7a98c;
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.7rem;
 }
 
@@ -600,14 +545,14 @@
   border: 3px solid var(--paper-deep);
   outline: 1px solid var(--brass);
   border-radius: 50%;
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.65rem;
 }
 
 .journey-date {
   margin: 0;
   color: var(--wine);
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -680,7 +625,7 @@
   padding: 0.35rem 0.6rem;
   color: #e5d7b6;
   border: 1px solid rgba(217, 193, 142, 0.35);
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.65rem;
 }
 
@@ -690,7 +635,7 @@
   gap: 0.55rem;
   margin-top: 1.6rem;
   color: #ead5a3;
-  font-family: 'Cinzel', Georgia, serif;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.04em;
 }
