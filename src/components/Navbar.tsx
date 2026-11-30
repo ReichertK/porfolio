@@ -20,13 +20,13 @@ export function Navbar() {
   const closeMenu = () => setIsOpen(false);
 
   return (
-    <nav className="bg-gray-900/95 backdrop-blur-sm border-b border-gray-800 sticky top-0 z-50">
+    <nav className="site-nav">
       <Container>
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link 
             to="/" 
-            className="text-xl font-bold text-white hover:text-blue-400 transition-colors"
+            className="text-xl font-bold transition-colors"
             onClick={closeMenu}
           >
             {config.name}
@@ -40,8 +40,8 @@ export function Navbar() {
                 to={item.path}
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
                   location.pathname === item.path
-                    ? 'text-blue-400 bg-blue-400/10'
-                    : 'text-gray-300 hover:text-white hover:bg-gray-700'
+                    ? 'nav-active'
+                    : 'hover:bg-amber-900/5'
                 }`}
               >
                 {item.name}
@@ -52,7 +52,9 @@ export function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={toggleMenu}
-            className="md:hidden p-2 rounded-md text-gray-400 hover:text-white hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="md:hidden p-2 rounded-md text-stone-700 hover:bg-amber-900/5 focus:outline-none focus:ring-2 focus:ring-amber-700"
+            aria-label={isOpen ? 'Cerrar menú' : 'Abrir menú'}
+            aria-expanded={isOpen}
           >
             {isOpen ? <HiX size={24} /> : <HiMenu size={24} />}
           </button>
@@ -66,7 +68,7 @@ export function Navbar() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2 }}
-              className="md:hidden border-t border-gray-800"
+              className="md:hidden border-t border-amber-900/20"
             >
               <div className="px-2 pt-2 pb-3 space-y-1">
                 {navItems.map((item) => (
@@ -76,8 +78,8 @@ export function Navbar() {
                     onClick={closeMenu}
                     className={`block px-3 py-2 rounded-md text-base font-medium transition-colors ${
                       location.pathname === item.path
-                        ? 'text-blue-400 bg-blue-400/10'
-                        : 'text-gray-300 hover:text-white hover:bg-gray-700'
+                        ? 'nav-active'
+                        : 'hover:bg-amber-900/5'
                     }`}
                   >
                     {item.name}

@@ -21,11 +21,11 @@ export function SectionTitle({
       transition={{ duration: 0.6 }}
       className={`mb-12 ${centered ? 'text-center' : ''} ${className}`}
     >
-      <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+      <h2 className="text-3xl md:text-4xl font-bold text-stone-800 mb-4">
         {title}
       </h2>
       {subtitle && (
-        <p className="text-lg text-gray-400 max-w-2xl mx-auto">
+        <p className="text-lg text-stone-600 max-w-2xl mx-auto">
           {subtitle}
         </p>
       )}

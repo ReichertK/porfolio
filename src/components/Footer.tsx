@@ -14,7 +14,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-gray-900 border-t border-gray-800 py-12">
+    <footer className="site-footer py-12">
       <Container>
         <div className="flex flex-col items-center space-y-6">
           {/* Social Links */}
@@ -31,7 +31,7 @@ export function Footer() {
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-400 hover:text-white transition-colors p-2 rounded-lg hover:bg-gray-800"
+                  className="text-stone-600 hover:text-rose-900 transition-colors p-2 rounded-lg hover:bg-amber-900/5"
                   aria-label={`${platform} profile`}
                 >
                   <Icon size={20} />
@@ -41,7 +41,7 @@ export function Footer() {
           </div>
 
           {/* Copyright */}
-          <div className="text-center text-gray-400">
+          <div className="text-center text-stone-600">
             <p className="text-sm">
               © {currentYear} {config.name}. Todos los derechos reservados.
             </p>
