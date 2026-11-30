@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { GithubRepo, SkillStat } from '../types';
 import { githubAPI } from '../utils/github';
 import { detectSkillsFromRepos, getUniqueLanguages } from '../utils/skillDetection';
+import { fallbackRepositories } from '../data/repositories';
 
 interface UseGithubDataResult {
   repos: GithubRepo[];
@@ -35,13 +36,20 @@ export function useGithubData(): UseGithubDataResult {
         // Get unique languages for filters
         const uniqueLanguages = getUniqueLanguages(repositoriesWithLanguages);
 
+        if (repositoriesWithLanguages.length === 0) {
+          throw new Error('No public repositories returned');
+        }
+
         setRepos(repositoriesWithLanguages);
         setSkills(detectedSkills);
         setLanguages(uniqueLanguages);
       } catch (err) {
-        const errorMessage = err instanceof Error ? err.message : 'Error desconocido al cargar datos de GitHub';
-        setError(errorMessage);
-        console.error('Error fetching GitHub data:', err);
+        const fallbackSkills = detectSkillsFromRepos(fallbackRepositories);
+        setRepos(fallbackRepositories);
+        setSkills(fallbackSkills);
+        setLanguages(getUniqueLanguages(fallbackRepositories));
+        setError(null);
+        console.warn('GitHub API unavailable; using verified portfolio repository data.', err);
       } finally {
         setLoading(false);
       }
