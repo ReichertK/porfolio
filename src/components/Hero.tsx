@@ -80,12 +80,12 @@ export function Hero() {
             <FiArrowRight className="group-hover:translate-x-1 transition-transform" />
           </Link>
           
-          <a
-            href={`mailto:${config.email}`}
+          <Link
+            to="/contact"
             className="btn-secondary"
           >
             Contáctame
-          </a>
+          </Link>
         </motion.div>
 
         {/* Social Links */}

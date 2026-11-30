@@ -1,5 +1,5 @@
 import React from 'react';
-import { FiGithub, FiLinkedin, FiTwitter, FiGlobe, FiMail } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiTwitter, FiGlobe } from 'react-icons/fi';
 import { Container } from './Layout/Container';
 import { config } from '../config';
 
@@ -38,15 +38,6 @@ export function Footer() {
                 </a>
               );
             })}
-            
-            {/* Email */}
-            <a
-              href={`mailto:${config.email}`}
-              className="text-gray-400 hover:text-white transition-colors p-2 rounded-lg hover:bg-gray-800"
-              aria-label="Send email"
-            >
-              <FiMail size={20} />
-            </a>
           </div>
 
           {/* Copyright */}

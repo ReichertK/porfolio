@@ -6,8 +6,8 @@ import { ContactFormData, ContactFormStatus } from '../types';
 export function ContactForm() {
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
-    email: '',
-    message: ''
+    message: '',
+    website: ''
   });
   
   const [status, setStatus] = useState<ContactFormStatus>({
@@ -26,7 +26,12 @@ export function ContactForm() {
     e.preventDefault();
     
     // Basic validation
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+    if (formData.website.trim()) {
+      setStatus({ status: 'idle' });
+      return;
+    }
+
+    if (!formData.name.trim() || !formData.message.trim()) {
       setStatus({
         status: 'error',
         message: 'Por favor completa todos los campos'
@@ -34,35 +39,20 @@ export function ContactForm() {
       return;
     }
 
-    // Email validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(formData.email)) {
-      setStatus({
-        status: 'error',
-        message: 'Por favor ingresa un email válido'
-      });
-      return;
-    }
-
     try {
       setStatus({ status: 'sending' });
-
-      const subject = encodeURIComponent(`Mensaje de ${formData.name}`);
-      const body = encodeURIComponent(
-        `Nombre: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
-      );
-      window.location.href = `mailto:rei.chert@hotmail.com?subject=${subject}&body=${body}`;
+      const message = `Hola Kevin, soy ${formData.name}.\n\n${formData.message}`;
+      await navigator.clipboard.writeText(message);
 
       setStatus({
         status: 'sent',
-        message: 'Se abrió tu aplicación de correo con el mensaje listo.'
+        message: 'Mensaje copiado. Abrí LinkedIn y pegalo en un mensaje.'
       });
       
-      // Reset form
       setFormData({
         name: '',
-        email: '',
-        message: ''
+        message: '',
+        website: ''
       });
 
       // Reset status after 5 seconds
@@ -103,20 +93,17 @@ export function ContactForm() {
           />
         </div>
 
-        {/* Email */}
-        <div>
-          <label htmlFor="email" className="block text-sm font-medium text-gray-300 mb-2">
-            Email *
-          </label>
+        {/* Honeypot field */}
+        <div className="absolute left-[-9999px]" aria-hidden="true">
+          <label htmlFor="website">Website</label>
           <input
-            type="email"
-            id="email"
-            name="email"
-            value={formData.email}
+            type="text"
+            id="website"
+            name="website"
+            value={formData.website}
             onChange={handleChange}
-            disabled={status.status === 'sending'}
-            className="input"
-            placeholder="tu.email@ejemplo.com"
+            tabIndex={-1}
+            autoComplete="off"
           />
         </div>
 

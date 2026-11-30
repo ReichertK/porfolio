@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { FiMail, FiGithub, FiLinkedin, FiTwitter, FiGlobe } from 'react-icons/fi';
+import { FiGithub, FiLinkedin, FiTwitter, FiGlobe } from 'react-icons/fi';
 import { Container } from '../components/Layout/Container';
 import { SectionTitle } from '../components/SectionTitle';
 import { ContactForm } from '../components/ContactForm';
@@ -37,30 +37,6 @@ export function Contact() {
 
           {/* Contact Information */}
           <div className="space-y-8">
-            {/* Email */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6 }}
-              className="card p-6"
-            >
-              <div className="flex items-center space-x-4 mb-4">
-                <div className="p-3 bg-blue-600/20 rounded-lg">
-                  <FiMail className="text-blue-400" size={24} />
-                </div>
-                <div>
-                  <h3 className="text-lg font-semibold text-white">Email</h3>
-                  <p className="text-gray-400">Respuesta rápida garantizada</p>
-                </div>
-              </div>
-              <a
-                href={`mailto:${config.email}`}
-                className="text-blue-400 hover:text-blue-300 transition-colors"
-              >
-                {config.email}
-              </a>
-            </motion.div>
-
             {/* Social Links */}
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -162,10 +138,12 @@ export function Contact() {
             Me encanta discutir proyectos interesantes y encontrar soluciones creativas.
           </p>
           <a
-            href={`mailto:${config.email}?subject=Colaboración - Portafolio`}
+            href={config.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-primary"
           >
-            Enviar Email Directo
+            Abrir LinkedIn
           </a>
         </motion.div>
       </Container>

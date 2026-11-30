@@ -30,7 +30,6 @@ export interface Config {
   bio: string;
   location: string;
   avatar: string;
-  email: string;
   social: {
     github: string;
     linkedin: string;
@@ -51,8 +50,8 @@ export interface Config {
 
 export interface ContactFormData {
   name: string;
-  email: string;
   message: string;
+  website: string;
 }
 
 export interface ContactFormStatus {

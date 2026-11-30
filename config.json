@@ -2,9 +2,8 @@
   "name": "Kevin Reichert",
   "role": "Full Stack Developer",
   "bio": "Desarrollo aplicaciones completas que conectan personas, procesos y datos: desde APIs .NET y bases MySQL hasta interfaces React claras, accesibles y rápidas.",
-  "location": "Argentina",
+  "location": "Disponible para trabajo remoto",
   "avatar": "https://avatars.githubusercontent.com/u/108555107?v=4",
-  "email": "rei.chert@hotmail.com",
   "social": {
     "github": "https://github.com/ReichertK",
     "linkedin": "https://linkedin.com/in/kevin-reicherth",
@@ -18,7 +17,7 @@
   "seo": {
     "title": "Kevin Reichert - Full Stack Developer",
     "description": "Portfolio de Kevin Reichert: desarrollo full stack con .NET, MySQL, React y TypeScript.",
-    "keywords": "Kevin Reichert, desarrollador full stack, .NET, C#, MySQL, React, TypeScript, Argentina",
+    "keywords": "Kevin Reichert, desarrollador full stack, .NET, C#, MySQL, React, TypeScript, trabajo remoto",
     "ogImage": "https://avatars.githubusercontent.com/u/108555107?v=4"
   }
 }

@@ -85,13 +85,13 @@ export function Home() {
                     {config.ctaText}
                     <FiArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                   </Link>
-                  <a href={`mailto:${config.email}`} className="btn-secondary">
+                  <Link to="/contact" className="btn-secondary">
                     Hablemos
-                  </a>
+                  </Link>
                 </div>
 
                 <div className="mt-10 flex flex-wrap items-center gap-5 text-sm text-slate-400">
-                  <span className="inline-flex items-center gap-2"><FiMapPin className="text-emerald-400" /> Argentina</span>
+                  <span className="inline-flex items-center gap-2"><FiMapPin className="text-emerald-400" /> Trabajo remoto</span>
                   <a href={config.social.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-white"><FiGithub /> GitHub</a>
                   <a href={config.social.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 hover:text-white"><FiLinkedin /> LinkedIn</a>
                 </div>
@@ -206,9 +206,9 @@ export function Home() {
                   <h2 className="mt-4 max-w-2xl text-3xl md:text-5xl font-bold text-white">¿Tenemos un problema interesante que resolver?</h2>
                   <p className="mt-5 max-w-2xl text-lg text-slate-400">Me interesa participar en productos donde pueda aportar código serio, aprender del equipo y dejar las cosas más simples que como las encontré.</p>
                 </div>
-                <a href={`mailto:${config.email}?subject=Conversamos sobre un proyecto`} className="btn-primary md:justify-self-end">
+                <Link to="/contact" className="btn-primary md:justify-self-end">
                   Iniciar conversación
-                </a>
+                </Link>
               </div>
             </div>
           </Container>
