@@ -57,6 +57,7 @@ export function Projects() {
       repo: 'https://github.com/ReichertK/demotickets-portfolio',
       demo: 'https://demotickets-portfolio.onrender.com',
       accent: 'emerald',
+      cover: 'https://opengraph.githubassets.com/portfolio-demotickets/ReichertK/demotickets-portfolio',
     },
     {
       name: 'CEDIAC',
@@ -66,6 +67,7 @@ export function Projects() {
       repo: 'https://github.com/ReichertK/cediac-modern',
       demo: 'https://reichertk.github.io/cediac-modern/',
       accent: 'blue',
+      cover: 'https://opengraph.githubassets.com/portfolio-cediac/ReichertK/cediac-modern',
     },
     {
       name: 'Imprenta C-137',
@@ -75,6 +77,7 @@ export function Projects() {
       repo: 'https://github.com/ReichertK/ryck-y-morty-3',
       demo: 'https://reichertk.github.io/ryck-y-morty-3/',
       accent: 'lime',
+      cover: 'https://opengraph.githubassets.com/portfolio-rick/ReichertK/ryck-y-morty-3',
     },
     {
       name: 'PHIR-IT',
@@ -84,6 +87,7 @@ export function Projects() {
       repo: 'https://github.com/ReichertK/tercer-concepto-web-vic',
       demo: '',
       accent: 'cyan',
+      cover: 'https://opengraph.githubassets.com/portfolio-phir/ReichertK/tercer-concepto-web-vic',
     },
   ];
 
@@ -148,6 +152,18 @@ export function Projects() {
               animate={{ opacity: 1, y: 0 }}
               className="card overflow-hidden"
             >
+              <div className="relative aspect-[2/1] overflow-hidden border-b border-slate-800 bg-slate-950">
+                <img
+                  src={project.cover}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
+                  onError={(event) => {
+                    event.currentTarget.style.display = 'none';
+                  }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/10 to-transparent" />
+              </div>
               <div className="border-b border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 px-6 py-5">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">

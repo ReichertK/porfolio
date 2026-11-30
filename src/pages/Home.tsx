@@ -5,6 +5,8 @@ import { Link } from 'react-router-dom';
 import { Container } from '../components/Layout/Container';
 import { SEO } from '../seo';
 import { config } from '../config';
+import { GameBackdrop } from '../components/GameBackdrop';
+import { Gamepad2, Terminal, Database, Boxes, Sparkles, ArrowUpRight } from 'lucide-react';
 
 const journey = [
   {
@@ -32,6 +34,11 @@ const journey = [
     title: 'Producto, diseño y comunidad',
     text: 'Sitios institucionales, herramientas interactivas, demos dockerizadas y aplicaciones con React 19, TypeScript y Tailwind.',
   },
+  {
+    year: 'NEXT',
+    title: 'Portal hacia los videojuegos',
+    text: 'Experimentación con Godot y GDScript: lógica de juego, prototipos, pixel art y mundos interactivos.',
+  },
 ];
 
 const challenges = [
@@ -58,6 +65,9 @@ export function Home() {
       <SEO />
       <main className="overflow-hidden">
         <section className="relative min-h-[calc(100vh-4rem)] flex items-center">
+          <GameBackdrop />
+          <div className="pixel-grid absolute inset-0 pointer-events-none" />
+          <div className="scanlines absolute inset-0 pointer-events-none" />
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute -top-32 right-[-10rem] h-[34rem] w-[34rem] rounded-full bg-emerald-400/10 blur-3xl" />
             <div className="absolute bottom-[-12rem] left-[-8rem] h-[30rem] w-[30rem] rounded-full bg-cyan-500/10 blur-3xl" />
@@ -67,17 +77,17 @@ export function Home() {
           <Container className="relative py-20">
             <div className="grid lg:grid-cols-[1fr_22rem] gap-14 items-center">
               <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-                <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/5 px-4 py-2 text-sm text-emerald-300 mb-7">
-                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                  Disponible para colaborar
+                <div className="inline-flex items-center gap-2 rounded-md border border-emerald-400/20 bg-slate-950/70 px-4 py-2 font-mono text-xs uppercase tracking-[0.18em] text-emerald-300 mb-7">
+                  <span className="h-2 w-2 rounded-sm bg-emerald-400 pixel-pulse" />
+                  Estado: abierto a misiones
                 </div>
-                <p className="text-lg text-slate-400 mb-3">Hola, soy</p>
-                <h1 className="text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-white">
+                <p className="font-mono text-xs uppercase tracking-[0.28em] text-cyan-300 mb-3">Jugador 01 / Kevin Reichert</p>
+                <h1 className="glitch-title text-5xl md:text-7xl lg:text-8xl font-black tracking-tight text-white">
                   Kevin
                   <span className="block text-emerald-400">Reichert.</span>
                 </h1>
-                <p className="mt-6 max-w-2xl text-xl md:text-2xl leading-relaxed text-slate-300">
-                  Construyo sistemas completos con <strong className="text-white">.NET</strong>, <strong className="text-white">MySQL</strong> y <strong className="text-white">React</strong>. Me gustan las soluciones mantenibles: simples por fuera, sólidas por dentro.
+                <p className="mt-6 max-w-2xl text-lg md:text-xl leading-relaxed text-slate-300">
+                  Full-stack developer construyendo mundos digitales con <strong className="text-emerald-300">.NET</strong>, <strong className="text-cyan-300">MySQL</strong> y <strong className="text-violet-300">React</strong>. Próximo nivel: productos interactivos y videojuegos.
                 </p>
 
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -97,13 +107,39 @@ export function Home() {
                 </div>
               </motion.div>
 
-              <motion.div initial={{ opacity: 0, scale: 0.92 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.7, delay: 0.15 }} className="relative mx-auto w-full max-w-sm">
-                <div className="absolute inset-8 rounded-full bg-emerald-400/20 blur-3xl" />
-                <div className="relative rounded-[2rem] border border-slate-700 bg-slate-900/80 p-3 shadow-2xl">
-                  <img src={config.avatar} alt="Kevin Reichert" className="aspect-square w-full rounded-[1.55rem] object-cover" />
-                  <div className="absolute -bottom-5 -right-5 rounded-2xl border border-slate-700 bg-slate-950 px-5 py-4 shadow-xl">
-                    <p className="text-2xl font-bold text-emerald-400">27</p>
-                    <p className="text-xs text-slate-400">repositorios</p>
+              <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.7, delay: 0.15 }} className="float-slow relative mx-auto w-full max-w-sm">
+                <div className="absolute inset-10 rounded-full bg-emerald-400/15 blur-3xl" />
+                <div className="game-card relative border border-slate-700 bg-slate-950/85 p-4 shadow-2xl backdrop-blur">
+                  <div className="flex items-center justify-between border-b border-slate-800 pb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-slate-500">
+                    <span>Character card</span>
+                    <span className="text-emerald-400">LV. 28</span>
+                  </div>
+                  <div className="relative mt-4 overflow-hidden border border-slate-700 bg-slate-900">
+                    <img src={config.avatar} alt="Kevin Reichert" className="aspect-[4/3] w-full object-cover object-top grayscale-[15%]" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-emerald-400/5" />
+                    <div className="absolute bottom-3 left-3 font-mono text-xs text-emerald-300">PLAYER_01</div>
+                  </div>
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    {[
+                      ['HP', '∞'],
+                      ['STACK', 'FULL'],
+                      ['XP', '6Y'],
+                      ['MODE', 'REMOTE'],
+                    ].map(([key, value]) => (
+                      <div key={key} className="border border-slate-800 bg-slate-900/70 px-3 py-2">
+                        <p className="font-mono text-[9px] text-slate-500">{key}</p>
+                        <p className="mt-1 text-sm font-bold text-white">{value}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-4">
+                    <div className="mb-2 flex justify-between font-mono text-[10px] text-slate-500">
+                      <span>TRANSITION_XP</span>
+                      <span>72%</span>
+                    </div>
+                    <div className="h-2 overflow-hidden bg-slate-800">
+                      <motion.div initial={{ width: 0 }} animate={{ width: '72%' }} transition={{ duration: 1.2, delay: 0.8 }} className="h-full bg-gradient-to-r from-emerald-400 to-cyan-300" />
+                    </div>
                   </div>
                 </div>
               </motion.div>
@@ -124,6 +160,61 @@ export function Home() {
                 <p className="mt-1 text-xs md:text-sm text-slate-500">{label}</p>
               </div>
             ))}
+          </Container>
+        </section>
+
+        <section className="py-24 relative overflow-hidden">
+          <div className="absolute left-1/2 top-0 h-full w-px bg-gradient-to-b from-transparent via-emerald-400/30 to-transparent" />
+          <Container>
+            <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-8 items-stretch">
+              <motion.article
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                className="game-card relative overflow-hidden border border-slate-800 bg-slate-950 p-7 md:p-9"
+              >
+                <div className="absolute right-[-3rem] top-[-3rem] h-44 w-44 rounded-full border border-emerald-400/10" />
+                <div className="absolute right-[-1rem] top-[-1rem] h-28 w-28 rounded-full border border-cyan-300/10" />
+                <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">Next unlock</p>
+                <h2 className="mt-5 max-w-md text-3xl md:text-5xl font-bold text-white">De construir apps a crear mundos jugables.</h2>
+                <p className="mt-5 max-w-xl text-lg leading-8 text-slate-400">
+                  Mi próxima etapa conecta la ingeniería que ya domino con interacciones, sistemas de juego y arte programado. El objetivo: experiencias donde el código se siente.
+                </p>
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {['Godot', 'GDScript', 'Game design', 'Pixel art', 'Prototipado'].map((item) => (
+                    <span key={item} className="border border-emerald-400/20 bg-emerald-400/5 px-3 py-2 font-mono text-xs text-emerald-300">
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </motion.article>
+
+              <motion.div
+                initial={{ opacity: 0, x: 24 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                className="grid sm:grid-cols-2 gap-3"
+              >
+                {[
+                  { icon: Terminal, level: 'LV. 82', title: 'Frontend', text: 'React, TypeScript, animación e interfaces responsivas.', color: 'text-violet-300' },
+                  { icon: Database, level: 'LV. 88', title: 'Backend', text: 'C#, ASP.NET, APIs, seguridad y persistencia.', color: 'text-cyan-300' },
+                  { icon: Boxes, level: 'LV. 76', title: 'Arquitectura', text: 'Docker, SQL, estados, permisos y despliegue.', color: 'text-emerald-300' },
+                  { icon: Gamepad2, level: 'IN PROGRESS', title: 'Game dev', text: 'Godot, GDScript y prototipos jugables.', color: 'text-amber-300' },
+                ].map((skill) => (
+                  <article key={skill.title} className="card group p-5 transition-transform duration-300 hover:-translate-y-1">
+                    <div className="flex items-start justify-between">
+                      <skill.icon className={`h-6 w-6 ${skill.color}`} />
+                      <span className="font-mono text-[9px] text-slate-500">{skill.level}</span>
+                    </div>
+                    <h3 className="mt-8 text-xl font-bold text-white">{skill.title}</h3>
+                    <p className="mt-2 text-sm leading-6 text-slate-400">{skill.text}</p>
+                    <div className="mt-5 h-1 bg-slate-800">
+                      <div className="quest-line h-full w-[72%]" />
+                    </div>
+                  </article>
+                ))}
+              </motion.div>
+            </div>
           </Container>
         </section>
 
@@ -160,7 +251,7 @@ export function Home() {
               <p className="text-sm font-semibold uppercase tracking-[0.24em] text-emerald-400">Trayectoria</p>
               <h2 className="mt-4 text-4xl md:text-5xl font-bold text-white">Aprendiendo construyendo.</h2>
             </div>
-            <div className="mt-14 grid md:grid-cols-5 gap-px overflow-hidden rounded-2xl border border-slate-800 bg-slate-800">
+            <div className="mt-14 grid md:grid-cols-3 xl:grid-cols-6 gap-px overflow-hidden rounded-2xl border border-slate-800 bg-slate-800">
               {journey.map((item) => (
                 <article key={item.year} className="bg-slate-950 p-6 min-h-64">
                   <p className="text-sm font-mono text-emerald-400">{item.year}</p>
