@@ -571,46 +571,33 @@
 }
 
 .next-chapter-card {
-  position: relative;
   display: grid;
-  grid-template-columns: 1fr 0.8fr;
-  min-height: 420px;
-  overflow: hidden;
-  color: var(--paper-light);
-  background: var(--forest-deep);
-  border: 1px solid #7d765d;
-  box-shadow: 0 16px 38px rgba(47, 54, 43, 0.16);
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
 .next-copy {
-  position: relative;
-  z-index: 2;
-  padding: clamp(2rem, 5vw, 4rem);
-}
-
-.next-copy .eyebrow {
-  color: #d9c18e;
-}
-
-.next-copy .eyebrow-mark {
-  color: #d9c18e;
-  border-color: rgba(217, 193, 142, 0.65);
+  max-width: 500px;
 }
 
 .next-copy h2 {
-  max-width: 540px;
-  color: var(--paper-light);
+  margin-top: 1.3rem;
+  color: var(--ink);
 }
 
 .next-copy h2 em {
-  color: #dfc58e;
+  color: var(--forest);
 }
 
-.next-copy > p:not(.eyebrow) {
+.next-details > p {
   max-width: 530px;
-  margin: 1rem 0 0;
-  color: #e0dfd1;
-  font-size: 0.98rem;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1rem;
   line-height: 1.85;
 }
 
@@ -622,118 +609,27 @@
 }
 
 .next-tags span {
-  padding: 0.35rem 0.6rem;
-  color: #e5d7b6;
-  border: 1px solid rgba(217, 193, 142, 0.35);
+  padding: 0.4rem 0.75rem;
+  color: var(--ink-soft);
+  background: var(--paper-deep);
+  border-radius: 999px;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.65rem;
+  font-size: 0.75rem;
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  margin-top: 1.6rem;
-  color: #ead5a3;
+  margin-top: 1.5rem;
+  color: var(--forest);
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+  font-size: 0.88rem;
+  font-weight: 600;
 }
 
 .text-link:hover {
-  color: white;
-}
-
-.next-art {
-  position: relative;
-  min-height: 300px;
-  overflow: hidden;
-  background: linear-gradient(180deg, #667365 0%, #9a8b68 65%, #b49b6a 100%);
-}
-
-.next-art::before {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(250, 245, 233, 0.48) 1px, transparent 1px);
-  background-position: 16px 20px;
-  background-size: 47px 43px;
-  content: '';
-  opacity: 0.45;
-}
-
-.moon {
-  position: absolute;
-  top: 13%;
-  right: 18%;
-  width: 74px;
-  height: 74px;
-  background: #f0dfb8;
-  border-radius: 50%;
-  box-shadow: 0 0 45px rgba(240, 223, 184, 0.28);
-}
-
-.mountain {
-  position: absolute;
-  right: -10%;
-  bottom: -3rem;
-  left: -10%;
-  height: 62%;
-  background: #526352;
-  clip-path: polygon(0 70%, 17% 32%, 28% 58%, 49% 8%, 70% 59%, 84% 31%, 100% 68%, 100% 100%, 0 100%);
-}
-
-.mountain-front {
-  right: -5%;
-  bottom: -5rem;
-  left: -12%;
-  height: 54%;
-  background: #354a3e;
-  clip-path: polygon(0 55%, 18% 21%, 32% 57%, 52% 12%, 73% 50%, 91% 29%, 100% 50%, 100% 100%, 0 100%);
-}
-
-.little-castle {
-  position: absolute;
-  z-index: 1;
-  bottom: 24%;
-  left: 48%;
-  width: 105px;
-  height: 115px;
-  background: #d8c59d;
-  clip-path: polygon(0 34%, 16% 34%, 16% 18%, 31% 29%, 31% 7%, 50% 0, 69% 7%, 69% 29%, 84% 18%, 84% 34%, 100% 34%, 100% 100%, 0 100%);
-  filter: drop-shadow(0 6px 6px rgba(28, 42, 33, 0.3));
-}
-
-.little-castle span,
-.little-castle i,
-.little-castle b {
-  position: absolute;
-  top: 52%;
-  width: 9px;
-  height: 14px;
-  background: #66573e;
-}
-
-.little-castle span { left: 24%; }
-.little-castle i { left: 46%; }
-.little-castle b { left: 68%; }
-
-.path-glow {
-  position: absolute;
-  right: 16%;
-  bottom: 0;
-  left: 32%;
-  height: 35%;
-  background: linear-gradient(180deg, transparent, rgba(229, 198, 139, 0.22));
-  clip-path: polygon(43% 0, 59% 0, 100% 100%, 0 100%);
-}
-
-.next-ornament {
-  position: absolute;
-  z-index: 2;
-  top: 1rem;
-  right: 1.3rem;
-  color: rgba(217, 193, 142, 0.56);
-  font-size: 2rem;
+  color: var(--wine);
 }
 
 .closing-section {
@@ -842,9 +738,6 @@
     left: 0;
   }
 
-  .next-art {
-    min-height: 270px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

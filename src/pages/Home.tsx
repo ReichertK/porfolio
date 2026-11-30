@@ -182,24 +182,18 @@ export function Home() {
         <section className="next-chapter">
           <Container>
             <div className="next-chapter-card">
-              <div className="next-ornament" aria-hidden="true">✧</div>
               <div className="next-copy">
                 <p className="eyebrow"><span className="eyebrow-mark">III</span> Próximo capítulo</p>
                 <h2>Del código a <em>mundos jugables.</em></h2>
+              </div>
+              <div className="next-details">
                 <p>
                   Quiero acercarme al desarrollo de videojuegos: explorar cómo se diseñan mecánicas, personajes e interacciones, y llevar mi experiencia creando software a prototipos jugables.
                 </p>
                 <div className="next-tags">
                   <span>Mecánicas</span><span>Narrativa</span><span>Prototipos</span><span>Game design</span>
                 </div>
-                <Link to="/projects" className="text-link">Ver lo que estoy construyendo <FiArrowRight aria-hidden="true" /></Link>
-              </div>
-              <div className="next-art" aria-hidden="true">
-                <div className="moon" />
-                <div className="mountain mountain-back" />
-                <div className="mountain mountain-front" />
-                <div className="little-castle"><span /><i /><b /></div>
-                <div className="path-glow" />
+                <Link to="/contact" className="text-link">Conversemos sobre videojuegos <FiArrowRight aria-hidden="true" /></Link>
               </div>
             </div>
           </Container>
