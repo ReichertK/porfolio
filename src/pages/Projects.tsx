@@ -152,7 +152,7 @@ export function Projects() {
               animate={{ opacity: 1, y: 0 }}
               className="card overflow-hidden"
             >
-              <div className="relative aspect-[2/1] overflow-hidden border-b border-slate-800 bg-slate-950">
+              <div className="project-featured-cover relative aspect-[2/1] overflow-hidden">
                 <img
                   src={project.cover}
                   alt=""
@@ -162,17 +162,16 @@ export function Projects() {
                     event.currentTarget.style.display = 'none';
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/10 to-transparent" />
               </div>
-              <div className="border-b border-slate-800 bg-gradient-to-br from-slate-900 to-slate-950 px-6 py-5">
+              <div className="project-featured-details">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="text-xs font-semibold uppercase tracking-[0.18em] text-emerald-400">
+                  <span className="project-featured-category text-xs font-semibold uppercase tracking-[0.18em]">
                     {project.category}
                   </span>
-                  <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                  <span className="project-featured-dot h-2 w-2 rounded-full" />
                 </div>
-                <h3 className="mt-5 text-2xl font-bold text-white">{project.name}</h3>
-                <p className="mt-3 min-h-20 leading-7 text-slate-400">{project.description}</p>
+                <h3 className="mt-5 text-2xl font-bold">{project.name}</h3>
+                <p className="mt-3 min-h-20 leading-7">{project.description}</p>
               </div>
               <div className="p-6">
                 <div className="flex flex-wrap gap-2">

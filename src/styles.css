@@ -138,6 +138,25 @@
   line-height: 1.2;
 }
 
+.project-featured-cover {
+  border-bottom: 1px solid var(--line);
+  background: var(--paper-deep);
+}
+
+.project-featured-details {
+  padding: 1.25rem 1.5rem;
+  background: var(--paper-deep);
+  border-bottom: 1px solid var(--line);
+}
+
+.project-featured-category {
+  color: var(--forest);
+}
+
+.project-featured-dot {
+  background: var(--brass);
+}
+
 .input {
   color: var(--ink);
   background: var(--paper-light);
